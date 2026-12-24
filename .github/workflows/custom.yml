@@ -76,7 +76,7 @@ on:
 jobs:
   build:
     name: Build MT7621 u-boot
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
        fail-fast: False
 
@@ -95,7 +95,9 @@ jobs:
           wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
           tar -xJf Python-2.7.18.tar.xz
           cd Python-2.7.18
-          ./configure && sudo make && sudo make install
+          CFLAGS="-O2 -std=gnu99" ./configure
+          make -j$(nproc)
+          sudo make install
           sudo ln -sfn /usr/local/bin/python2.7 /usr/bin/python
           python --version
 
